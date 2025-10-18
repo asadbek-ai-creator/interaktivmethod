@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materiallar Katalogi - 4+1 Formula</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+
+        .materials-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .page-header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-button:hover {
+            background: white;
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .filters-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .search-bar {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .modality-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .modality-chip {
+            padding: 8px 16px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .modality-chip.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .material-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .material-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .material-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px;
+            color: white;
+            text-align: center;
+        }
+
+        .material-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .material-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .material-body {
+            padding: 20px;
+        }
+
+        .material-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .material-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .meta-tag {
+            padding: 4px 10px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            font-size: 11px;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .modality-badges {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .modality-badge {
+            flex: 1;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .modality-badge.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transform: scale(1.1);
+        }
+
+        .material-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-material {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-view {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-download {
+            background: white;
+            border: 2px solid #e0e0e0;
+            color: #333;
+        }
+
+        .btn-download:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .results-info {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .results-count {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .results-count strong {
+            color: #667eea;
+            font-size: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .materials-container {
+                padding: 15px;
+            }
+
+            .materials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="materials-container">
+        <button class="back-button" onclick="window.location.href='dashboard.html'">
+            <i class="fas fa-arrow-left"></i>
+            Dashboard ga qaytish
+        </button>
+
+        <div class="page-header">
+            <h1><i class="fas fa-folder-open"></i> Materiallar Katalogi</h1>
+            <p>650+ ta'lim materiallari - prezentatsiya, infografika, video, audio va interaktiv resurslar</p>
+        </div>
+
+        <div class="filters-section">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Materiallarni qidiring... (masalan: tarbiya, pedagogika)">
+                <button onclick="applyFilters()">
+                    <i class="fas fa-search"></i> Qidirish
+                </button>
+            </div>
+
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Kategoriya:</label>
+                    <select id="category-filter">
+                        <option value="all">Barchasi</option>
+                        <option value="practical">Amaliy darslar (13)</option>
+                        <option value="independent">Mustaqil o'rganish (36)</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Mavzu:</label>
+                    <select id="topic-filter">
+                        <option value="all">Barchasi</option>
+                        <option value="tarbiya">Tarbiya</option>
+                        <option value="pedagogika">Pedagogika</option>
+                        <option value="didaktika">Didaktika</option>
+                        <option value="psixologiya">Psixologiya</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Turi:</label>
+                    <select id="type-filter">
+                        <option value="all">Barchasi</option>
+                        <option value="infografika">Infografika</option>
+                        <option value="prezentatsiya">Prezentatsiya</option>
+                        <option value="video">Video</option>
+                        <option value="audio">Audio</option>
+                        <option value="pdf">PDF qo'llanma</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>Modallik:</label>
+                <div class="modality-filters">
+                    <div class="modality-chip active" data-modality="all">
+                        <i class="fas fa-th"></i> Barchasi
+                    </div>
+                    <div class="modality-chip" data-modality="V">
+                        👁️ Visual
+                    </div>
+                    <div class="modality-chip" data-modality="A">
+                        🎧 Audio
+                    </div>
+                    <div class="modality-chip" data-modality="K">
+                        🤸 Kinesthetic
+                    </div>
+                    <div class="modality-chip" data-modality="R">
+                        📖 Reading/Writing
+                    </div>
+                    <div class="modality-chip" data-modality="D">
+                        💻 Digital
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-info">
+            <div class="results-count">
+                Topildi: <strong id="results-count">0</strong> ta material
+            </div>
+            <button class="btn-secondary" onclick="resetFilters()">
+                <i class="fas fa-redo"></i> Filterlarni tozalash
+            </button>
+        </div>
+
+        <div class="materials-grid" id="materials-grid">
+            <!-- Materials will be loaded here -->
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../../js/main.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script>
+        // Check auth
+        requireAuth();
+
+        // Sample materials data
+        const materials = [
+            {
+                id: 1,
+                icon: "📜",
+                title: "Tarbiya ijtimoiy-tarixiy zarurat",
+                description: "Tarbiyaning tarixiy rivojlanishi va zamonaviy qarashlar. Qadimiy davr, o'rta asrlar va XXI asr tarbiyasi.",
+                category: "practical",
+                topic: "tarbiya",
+                modalities: ["V", "A", "R", "D"],
+                type: "prezentatsiya",
+                resourceCount: 45
+            },
+            {
+                id: 2,
+                icon: "👨‍🏫",
+                title: "O'qituvchi shaxsi va faoliyati",
+                description: "O'qituvchining kasbiy va shaxsiy fazilatlari. Pedagogik mahorat va professional rivojlanish.",
+                category: "practical",
+                topic: "pedagogika",
+                modalities: ["V", "A", "K", "R"],
+                type: "infografika",
+                resourceCount: 38
+            },
+            {
+                id: 3,
+                icon: "🧠",
+                title: "Talabalar psixologiyasi",
+                description: "Yosh xususiyatlari, individual farqlar va psixologik rivojlanish bosqichlari.",
+                category: "practical",
+                topic: "psixologiya",
+                modalities: ["V", "A", "R", "D"],
+                type: "video",
+                resourceCount: 42
+            },
+            {
+                id: 4,
+                icon: "📚",
+                title: "O'quv jarayoni asoslari",
+                description: "Didaktika prinsiplari, o'qitish metodlari va o'quv jarayonini tashkil etish.",
+                category: "practical",
+                topic: "didaktika",
+                modalities: ["V", "K", "R", "D"],
+                type: "prezentatsiya",
+                resourceCount: 50
+            },
+            {
+                id: 5,
+                icon: "🎯",
+                title: "Dars rejasini tuzish",
+                description: "Zamonaviy dars rejasi, SMART maqsadlar va baholash mezonlari.",
+                category: "practical",
+                topic: "didaktika",
+                modalities: ["V", "R", "D"],
+                type: "pdf",
+                resourceCount: 35
+            },
+            {
+                id: 6,
+                icon: "🌐",
+                title: "Raqamli texnologiyalar ta'limda",
+                description: "EdTech vositalar, LMS platformalar va zamonaviy o'qitish usullari.",
+                category: "independent",
+                topic: "pedagogika",
+                modalities: ["V", "A", "D"],
+                type: "video",
+                resourceCount: 55
+            },
+            {
+                id: 7,
+                icon: "📊",
+                title: "Baholash va monitoring",
+                description: "Formativ va summativ baholash, rubriklar va feedback berish.",
+                category: "practical",
+                topic: "didaktika",
+                modalities: ["V", "R", "D"],
+                type: "infografika",
+                resourceCount: 40
+            },
+            {
+                id: 8,
+                icon: "🤝",
+                title: "Guruh bilan ishlash",
+                description: "Kooperativ o'rganish, jamoaviy loyihalar va hamkorlikka o'rgatish.",
+                category: "practical",
+                topic: "didaktika",
+                modalities: ["K", "R", "D"],
+                type: "prezentatsiya",
+                resourceCount: 33
+            },
+            {
+                id: 9,
+                icon: "💡",
+                title: "Kreativ fikrlash",
+                description: "Tanqidiy va kreativ fikrlashni rivojlantirish usullari.",
+                category: "independent",
+                topic: "psixologiya",
+                modalities: ["V", "K", "D"],
+                type: "infografika",
+                resourceCount: 37
+            },
+            {
+                id: 10,
+                icon: "🎨",
+                title: "Vizual materiallar yaratish",
+                description: "Infografika, poster va prezentatsiya dizayni asoslari.",
+                category: "independent",
+                topic: "pedagogika",
+                modalities: ["V", "D"],
+                type: "video",
+                resourceCount: 44
+            },
+            {
+                id: 11,
+                icon: "🎤",
+                title: "Nutq madaniyati",
+                description: "Og'zaki nutq, prezentatsiya qilish va kommunikativ ko'nikmalar.",
+                category: "independent",
+                topic: "tarbiya",
+                modalities: ["A", "K", "R"],
+                type: "audio",
+                resourceCount: 28
+            },
+            {
+                id: 12,
+                icon: "🔬",
+                title: "Tadqiqot metodikasi",
+                description: "Ilmiy tadqiqot o'tkazish, ma'lumot to'plash va tahlil qilish.",
+                category: "independent",
+                topic: "pedagogika",
+                modalities: ["V", "R", "D"],
+                type: "pdf",
+                resourceCount: 41
+            }
+        ];
+
+        let currentFilters = {
+            search: '',
+            category: 'all',
+            topic: 'all',
+            type: 'all',
+            modality: 'all'
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadMaterials();
+            setupFilters();
+            setupModalityChips();
+        });
+
+        function loadMaterials() {
+            const grid = document.getElementById('materials-grid');
+            const filtered = filterMaterials();
+
+            document.getElementById('results-count').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+                        <i class="fas fa-folder-open" style="font-size: 64px; color: #e0e0e0; margin-bottom: 20px;"></i>
+                        <h3 style="color: #666;">Hech narsa topilmadi</h3>
+                        <p style="color: #999;">Boshqa filter yoki kalit so'z tanlang</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(material => `
+                <div class="material-card" onclick="viewMaterial(${material.id})">
+                    <div class="material-header">
+                        <div class="material-icon">${material.icon}</div>
+                        <div class="material-title">${material.title}</div>
+                    </div>
+                    <div class="material-body">
+                        <p class="material-description">${material.description}</p>
+                        <div class="material-meta">
+                            <span class="meta-tag">${getCategoryName(material.category)}</span>
+                            <span class="meta-tag">${material.topic}</span>
+                            <span class="meta-tag">${material.resourceCount} ta resurs</span>
+                        </div>
+                        <div class="modality-badges">
+                            ${['V', 'A', 'K', 'R', 'D'].map(m => `
+                                <div class="modality-badge ${material.modalities.includes(m) ? 'active' : ''}">
+                                    ${getModalityIcon(m)}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="material-actions">
+                            <div class="btn-material btn-view">
+                                <i class="fas fa-eye"></i> Ko'rish
+                            </div>
+                            <div class="btn-material btn-download">
+                                <i class="fas fa-download"></i> Yuklash
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterMaterials() {
+            return materials.filter(material => {
+                const matchSearch = currentFilters.search === '' ||
+                    material.title.toLowerCase().includes(currentFilters.search.toLowerCase()) ||
+                    material.description.toLowerCase().includes(currentFilters.search.toLowerCase());
+
+                const matchCategory = currentFilters.category === 'all' || material.category === currentFilters.category;
+                const matchTopic = currentFilters.topic === 'all' || material.topic === currentFilters.topic;
+                const matchType = currentFilters.type === 'all' || material.type === currentFilters.type;
+                const matchModality = currentFilters.modality === 'all' || material.modalities.includes(currentFilters.modality);
+
+                return matchSearch && matchCategory && matchTopic && matchType && matchModality;
+            });
+        }
+
+        function setupFilters() {
+            document.getElementById('category-filter').addEventListener('change', (e) => {
+                currentFilters.category = e.target.value;
+                loadMaterials();
+            });
+
+            document.getElementById('topic-filter').addEventListener('change', (e) => {
+                currentFilters.topic = e.target.value;
+                loadMaterials();
+            });
+
+            document.getElementById('type-filter').addEventListener('change', (e) => {
+                currentFilters.type = e.target.value;
+                loadMaterials();
+            });
+
+            document.getElementById('search-input').addEventListener('input', debounce((e) => {
+                currentFilters.search = e.target.value;
+                loadMaterials();
+            }, 300));
+        }
+
+        function setupModalityChips() {
+            document.querySelectorAll('.modality-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    document.querySelectorAll('.modality-chip').forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    currentFilters.modality = chip.dataset.modality;
+                    loadMaterials();
+                });
+            });
+        }
+
+        function applyFilters() {
+            currentFilters.search = document.getElementById('search-input').value;
+            loadMaterials();
+        }
+
+        function resetFilters() {
+            currentFilters = {
+                search: '',
+                category: 'all',
+                topic: 'all',
+                type: 'all',
+                modality: 'all'
+            };
+
+            document.getElementById('search-input').value = '';
+            document.getElementById('category-filter').value = 'all';
+            document.getElementById('topic-filter').value = 'all';
+            document.getElementById('type-filter').value = 'all';
+
+            document.querySelectorAll('.modality-chip').forEach(c => c.classList.remove('active'));
+            document.querySelector('.modality-chip[data-modality="all"]').classList.add('active');
+
+            loadMaterials();
+        }
+
+        function viewMaterial(id) {
+            showToast(`Material ${id} tez orada ochiladi`, 'info');
+        }
+
+        function getCategoryName(category) {
+            return category === 'practical' ? 'Amaliy' : 'Mustaqil';
+        }
+
+        function getModalityIcon(modality) {
+            const icons = {
+                'V': '👁️',
+                'A': '🎧',
+                'K': '🤸',
+                'R': '📖',
+                'D': '💻'
+            };
+            return icons[modality] || modality;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+/* ============================================
+   4+1 FORMULA - RESPONSIVE DESIGN
+   ============================================ */
+
+/* Laptop - 1024px to 1199px */
+@media (max-width: 1199px) {
+    .container {
+        max-width: 100%;
+        padding: 0 var(--spacing-md);
+    }
+
+    .hero-title {
+        font-size: 48px;
+    }
+
+    .hero-subtitle {
+        font-size: 24px;
+    }
+
+    .section-title {
+        font-size: 36px;
+    }
+
+    .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tablet - 768px to 1023px */
+@media (max-width: 1023px) {
+    :root {
+        font-size: 15px;
+    }
+
+    .navbar {
+        padding: 0 var(--spacing-md);
+    }
+
+    .nav-menu {
+        gap: var(--spacing-md);
+    }
+
+    .hero {
+        padding: 60px 0;
+    }
+
+    .hero-title {
+        font-size: 42px;
+    }
+
+    .hero-subtitle {
+        font-size: 22px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-md);
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+
+    .section-subtitle {
+        font-size: 16px;
+    }
+
+    .about,
+    .features,
+    .cta {
+        padding: 60px 0;
+    }
+
+    .modalities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile - 480px to 767px */
+@media (max-width: 767px) {
+    :root {
+        font-size: 14px;
+        --header-height: auto;
+    }
+
+    body {
+        padding: 0;
+    }
+
+    .navbar {
+        flex-direction: column;
+        height: auto;
+        padding: var(--spacing-md);
+    }
+
+    .logo {
+        font-size: 20px;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        gap: var(--spacing-xs);
+    }
+
+    .nav-menu a {
+        width: 100%;
+        padding: var(--spacing-sm);
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .nav-actions {
+        width: 100%;
+        margin-top: var(--spacing-sm);
+    }
+
+    .nav-actions .btn {
+        width: 100%;
+    }
+
+    .hero {
+        padding: 40px 0;
+    }
+
+    .hero-title {
+        font-size: 32px;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-stats {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+
+    .stat-item {
+        padding: var(--spacing-md);
+    }
+
+    .stat-number {
+        font-size: 28px;
+    }
+
+    .stat-label {
+        font-size: 13px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .section-subtitle {
+        font-size: 15px;
+    }
+
+    .about,
+    .features,
+    .cta {
+        padding: 40px 0;
+    }
+
+    .modalities-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .modality-card {
+        padding: var(--spacing-md);
+    }
+
+    .modality-icon {
+        font-size: 42px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .feature-card {
+        padding: var(--spacing-md);
+    }
+
+    .feature-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+
+    .cta h2 {
+        font-size: 28px;
+    }
+
+    .cta p {
+        font-size: 16px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    .main-footer {
+        padding: 40px 0 var(--spacing-md) 0;
+    }
+
+    /* Login page */
+    .login-container {
+        padding: var(--spacing-sm);
+    }
+
+    .login-header {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .logo-large {
+        width: 60px;
+        height: 60px;
+        font-size: 32px;
+    }
+
+    .login-header h1 {
+        font-size: 24px;
+    }
+
+    .login-tabs {
+        flex-direction: column;
+    }
+
+    .tab-btn {
+        padding: var(--spacing-sm);
+    }
+
+    .login-form {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+    }
+
+    .demo-accounts {
+        grid-template-columns: 1fr;
+    }
+
+    .login-demo-info {
+        margin: var(--spacing-md) var(--spacing-sm);
+    }
+
+    /* Toast */
+    .toast {
+        left: var(--spacing-sm);
+        right: var(--spacing-sm);
+        min-width: auto;
+    }
+}
+
+/* Small Mobile - 320px to 479px */
+@media (max-width: 479px) {
+    :root {
+        font-size: 13px;
+    }
+
+    .container {
+        padding: 0 var(--spacing-sm);
+    }
+
+    .hero-title {
+        font-size: 28px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    .btn-large {
+        padding: 12px 24px;
+        font-size: 15px;
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .modality-card h3,
+    .feature-card h3 {
+        font-size: 18px;
+    }
+
+    .modality-card p,
+    .feature-card p {
+        font-size: 14px;
+    }
+
+    .cta h2 {
+        font-size: 24px;
+    }
+
+    .cta p {
+        font-size: 15px;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .btn,
+    a,
+    button,
+    .nav-menu a,
+    .tab-btn,
+    .feature-card,
+    .modality-card {
+        min-height: 44px; /* iOS tap target guideline */
+    }
+
+    .nav-menu a {
+        padding: 15px 20px;
+    }
+
+    /* Remove hover effects on touch devices */
+    .btn:hover,
+    .feature-card:hover,
+    .modality-card:hover {
+        transform: none;
+    }
+
+    /* Add active state instead */
+    .btn:active {
+        transform: scale(0.98);
+    }
+
+    .feature-card:active,
+    .modality-card:active {
+        transform: scale(0.99);
+    }
+}
+
+/* Landscape orientation specific */
+@media (max-width: 767px) and (orientation: landscape) {
+    .hero {
+        padding: 30px 0;
+    }
+
+    .hero-title {
+        font-size: 28px;
+    }
+
+    .hero-stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat-item {
+        padding: var(--spacing-sm);
+    }
+
+    .stat-number {
+        font-size: 24px;
+    }
+}
+
+/* Print styles */
+@media print {
+    .navbar,
+    .nav-menu,
+    .nav-actions,
+    .btn,
+    .cta,
+    .main-footer {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .hero {
+        background: white;
+        color: black;
+        padding: 20px 0;
+    }
+
+    .section-title {
+        color: black;
+        background: none;
+        -webkit-text-fill-color: initial;
+    }
+
+    .modality-card,
+    .feature-card {
+        page-break-inside: avoid;
+        border: 1px solid #ddd;
+        box-shadow: none;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    :root {
+        --primary-color: #0000ff;
+        --border-color: #000000;
+    }
+
+    .btn-primary {
+        background: #0000ff;
+    }
+
+    .feature-card,
+    .modality-card {
+        border: 2px solid #000000;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .hero::before {
+        animation: none !important;
+    }
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+    /* Uncomment to enable dark mode
+    :root {
+        --light-bg: #1a1a1a;
+        --dark-text: #f0f0f0;
+        --light-text: #b0b0b0;
+        --white: #2a2a2a;
+        --border-color: #3a3a3a;
+    }
+
+    body {
+        background: var(--dark-bg);
+    }
+
+    .main-header {
+        background: var(--white);
+    }
+
+    .modality-card,
+    .feature-card {
+        background: var(--white);
+    }
+    */
+}

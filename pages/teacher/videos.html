@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video-ma'ruzalar - 4+1 Formula</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+
+        .videos-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .page-header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-button:hover {
+            background: white;
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .video-card:hover .play-overlay {
+            opacity: 1;
+        }
+
+        .play-icon {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #667eea;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-module {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .video-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .video-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .video-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 13px;
+            color: #999;
+        }
+
+        .video-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .video-topics {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .topics-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .topic-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .topic-tag {
+            background: #f8f9fa;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            color: #667eea;
+        }
+
+        .progress-indicator {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #4caf50;
+            transition: width 0.3s ease;
+        }
+
+        .completed-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #4caf50;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .videos-container {
+                padding: 15px;
+            }
+
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="videos-container">
+        <button class="back-button" onclick="window.location.href='dashboard.html'">
+            <i class="fas fa-arrow-left"></i>
+            Dashboard ga qaytish
+        </button>
+
+        <div class="page-header">
+            <h1><i class="fas fa-video"></i> Video-ma'ruzalar</h1>
+            <p>4+1 Formula metodikasi bo'yicha 8 ta to'liq modul. Har bir video slaydlar va transkripsiya bilan</p>
+        </div>
+
+        <div class="videos-grid" id="videos-grid">
+            <!-- Videos will be loaded here by JavaScript -->
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../../js/main.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script>
+        // Check auth
+        requireAuth();
+
+        // Video data (in real app, this would come from videos.json)
+        const videos = [
+            {
+                id: 1,
+                moduleNumber: 1,
+                title: "4+1 Formula: Kirish",
+                description: "Metodika asoslari, VARK modeli, zaruriyat va dolzarblik. Multimodal ta'limning ahamiyati.",
+                duration: "10:25",
+                youtubeId: "dQw4w9WgXcQ",
+                thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+                topics: [
+                    "4+1 Formula tushunchasi",
+                    "VARK modeli",
+                    "Multimodal ta'lim",
+                    "Metodika zaruriyati"
+                ],
+                completed: false,
+                progress: 0
+            },
+            {
+                id: 2,
+                moduleNumber: 2,
+                title: "Visual Modallik (V)",
+                description: "Vizual o'rganish uslubi, infografikalar, diagrammalar va vizual materiallar bilan ishlash.",
+                duration: "12:15",
+                youtubeId: "dQw4w9WgXcQ",
+                thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+                topics: [
+                    "Vizual o'rganuvchilar",
+                    "Infografika yaratish",
+                    "Mind mapping",
+                    "Vizual aids"
+                ],
+                completed: false,
+                progress: 0
+            },
+            {
+                id: 3,
+                moduleNumber: 3,
+                title: "Audio Modallik (A)",
+                description: "Audio o'rganish, podcastlar, audio-ma'ruzalar va tinglab o'rganish texnikalari.",
+                duration: "11:45",
+                youtubeId: "dQw4w9WgXcQ",
+                thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+                topics: [
+                    "Audio o'rganuvchilar",
+                    "Podcast yaratish",
+                    "Audio yozish",
+                    "Listening strategies"
+                ],
+                completed: false,
+                progress: 0
+            },
+            {
+                id: 4,
+                moduleNumber: 4,
+                title: "Kinesthetic Modallik (K)",
+                description: "Amaliy mashqlar, role-play, hands-on activities va kinestetik o'rganish.",
+                duration: "13:30",
+                youtubeId: "dQw4w9WgXcQ",
+                thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+                topics: [
+                    "Kinestetik o'rganuvchilar",
+                    "Role-playing",
+                    "Hands-on activities",
+                    "Amaliy mashqlar"
+                ],
+                completed: false,
+                progress: 0
+            },
+            {
+                id: 5,
+                moduleNumber: 5,
+                title: "Reading/Writing Modallik (R/W)",
+                description: "O'qish va yozish orqali o'rganish, esse, konspekt, tahlil va yozma ishlar.",
+                duration: "10:50",
+                youtubeId: "dQw4w9WgXcQ",
+                thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+                topics: [
+                    "O'qish strategiyalari",
+                    "Esse yozish",
+                    "Tahliliy yozish",
+                    "Note-taking"
+                ],
+                completed: false,
+                progress: 0
+            },
+            {
+                id: 6,
+                moduleNumber: 6,
+                title: "Digital Modallik (+1)",
+                description: "Raqamli vositalar, Canva, Kahoot, Padlet va zamonaviy texnologiyalar.",
+                duration: "14:20",
+                youtubeId: "dQw4w9WgXcQ",
+                thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+                topics: [
+                    "Raqamli vositalar",
+                    "Canva ishlatish",
+                    "Kahoot yaratish",
+                    "Padlet bilan ishlash"
+                ],
+                completed: false,
+                progress: 0
+            },
+            {
+                id: 7,
+                moduleNumber: 7,
+                title: "Dars rejasi tuzish",
+                description: "4+1 Formula asosida dars rejasi tuzish, barcha modalliklarni birlashtirish.",
+                duration: "15:40",
+                youtubeId: "dQw4w9WgXcQ",
+                thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+                topics: [
+                    "Dars rejasi strukturasi",
+                    "Modalliklarni taqsimlash",
+                    "Vaqt boshqaruvi",
+                    "Baholash mezonlari"
+                ],
+                completed: false,
+                progress: 0
+            },
+            {
+                id: 8,
+                moduleNumber: 8,
+                title: "Amaliyot va xulosa",
+                description: "Metodikani amalda qo'llash, best practices, xulosa va kelajakda rivojlantirish.",
+                duration: "12:05",
+                youtubeId: "dQw4w9WgXcQ",
+                thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+                topics: [
+                    "Amaliy misollar",
+                    "Best practices",
+                    "Keng tarqalgan xatolar",
+                    "Rivojlantirish yo'llari"
+                ],
+                completed: false,
+                progress: 0
+            }
+        ];
+
+        // Load videos on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadVideos();
+        });
+
+        function loadVideos() {
+            const grid = document.getElementById('videos-grid');
+
+            grid.innerHTML = videos.map(video => `
+                <div class="video-card" onclick="openVideo(${video.id})">
+                    <div class="video-thumbnail">
+                        <img src="${video.thumbnail}" alt="${video.title}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22225%22%3E%3Crect fill=%22%23667eea%22 width=%22400%22 height=%22225%22/%3E%3Ctext fill=%22%23fff%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2220%22%3EModul ${video.moduleNumber}%3C/text%3E%3C/svg%3E'">
+                        <div class="play-overlay">
+                            <div class="play-icon">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        ${video.completed ? '<div class="completed-badge"><i class="fas fa-check"></i> Tugallangan</div>' : ''}
+                        ${video.progress > 0 ? `
+                            <div class="progress-indicator">
+                                <div class="progress-bar" style="width: ${video.progress}%"></div>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="video-info">
+                        <span class="video-module">Modul ${video.moduleNumber}</span>
+                        <h3 class="video-title">${video.title}</h3>
+                        <p class="video-description">${video.description}</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-clock"></i> ${video.duration}</span>
+                            <span><i class="fas fa-list"></i> ${video.topics.length} mavzu</span>
+                        </div>
+                        <div class="video-topics">
+                            <div class="topics-title">Mavzular:</div>
+                            <div class="topic-tags">
+                                ${video.topics.slice(0, 3).map(topic => `
+                                    <span class="topic-tag">${topic}</span>
+                                `).join('')}
+                                ${video.topics.length > 3 ? `<span class="topic-tag">+${video.topics.length - 3}</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openVideo(videoId) {
+            // In real app, this would navigate to a dedicated video page
+            // For now, show a toast
+            showToast(`Video ${videoId} sahifasi tez orada ochiladi`, 'info');
+
+            // Simulate opening video (for demo)
+            const video = videos.find(v => v.id === videoId);
+            if (video) {
+                // Open YouTube video in new tab
+                window.open(`https://www.youtube.com/watch?v=${video.youtubeId}`, '_blank');
+            }
+        }
+    </script>
+</body>
+</html>

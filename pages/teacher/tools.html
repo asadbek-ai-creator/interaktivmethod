@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raqamli Vositalar - 4+1 Formula</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+
+        .tools-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .page-header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-button:hover {
+            background: white;
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .filters-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 10px 20px;
+            background: #f8f9fa;
+            border: 2px solid transparent;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .filter-tab:hover:not(.active) {
+            background: white;
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .search-box {
+            margin-top: 15px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 45px 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .tool-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .tool-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .tool-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .tool-category {
+            background: #f8f9fa;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .tool-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .tool-pricing {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .pricing-badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .pricing-badge.free {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .pricing-badge.paid {
+            background: #fff3e0;
+            color: #ff9800;
+        }
+
+        .tool-features {
+            margin-bottom: 15px;
+        }
+
+        .features-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .feature-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .feature-tag {
+            background: #f8f9fa;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .tool-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-tool {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-visit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-visit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-tutorial {
+            background: white;
+            border: 2px solid #e0e0e0;
+            color: #333;
+        }
+
+        .btn-tutorial:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .difficulty-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .difficulty-dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #e0e0e0;
+        }
+
+        .dot.filled {
+            background: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .tools-container {
+                padding: 15px;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-tabs {
+                gap: 8px;
+            }
+
+            .filter-tab {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="tools-container">
+        <button class="back-button" onclick="window.location.href='dashboard.html'">
+            <i class="fas fa-arrow-left"></i>
+            Dashboard ga qaytish
+        </button>
+
+        <div class="page-header">
+            <h1><i class="fas fa-tools"></i> Raqamli Vositalar</h1>
+            <p>Ta'limda foydalanish uchun 50+ zamonaviy raqamli vosita va platforma</p>
+        </div>
+
+        <div class="filters-bar">
+            <div class="filter-tabs">
+                <div class="filter-tab active" data-category="all">
+                    <i class="fas fa-th"></i> Barchasi
+                </div>
+                <div class="filter-tab" data-category="dizayn">
+                    🎨 Dizayn
+                </div>
+                <div class="filter-tab" data-category="video">
+                    🎥 Video
+                </div>
+                <div class="filter-tab" data-category="gamification">
+                    🎮 Gamifikatsiya
+                </div>
+                <div class="filter-tab" data-category="collaboration">
+                    🤝 Hamkorlik
+                </div>
+                <div class="filter-tab" data-category="platform">
+                    🌐 Platformalar
+                </div>
+            </div>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Vositalarni qidirish...">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+
+        <div class="tools-grid" id="tools-grid">
+            <!-- Tools will be loaded here -->
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../../js/main.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script>
+        // Check auth
+        requireAuth();
+
+        // Digital tools data
+        const tools = [
+            {
+                id: 1,
+                name: "Canva",
+                category: "dizayn",
+                icon: "🎨",
+                description: "Grafik dizayn platformasi - infografika, poster, prezentatsiya yaratish uchun professional vosita.",
+                url: "https://canva.com",
+                difficulty: "Oson",
+                difficultyLevel: 1,
+                pricing: {
+                    free: true,
+                    freePlan: "Cheklangan shablonlar",
+                    paid: "$12.99/oy",
+                    paidPlan: "To'liq kirish, 420,000+ shablon"
+                },
+                features: ["Drag-and-drop", "100,000+ shablon", "Photo editor", "Video editor"],
+                tutorial: "https://youtube.com/watch?v=canva-tutorial"
+            },
+            {
+                id: 2,
+                name: "Kahoot",
+                category: "gamification",
+                icon: "🎮",
+                description: "Interaktiv test va o'yin yaratish platformasi. Talabalarni jalb qilish va bilimni baholash uchun.",
+                url: "https://kahoot.com",
+                difficulty: "Oson",
+                difficultyLevel: 1,
+                pricing: {
+                    free: true,
+                    freePlan: "10 ta savol/quiz",
+                    paid: "$3/oy",
+                    paidPlan: "Cheksiz quiz"
+                },
+                features: ["Live quiz", "Leaderboard", "Mobile", "Reports"],
+                tutorial: "https://youtube.com/watch?v=kahoot-tutorial"
+            },
+            {
+                id: 3,
+                name: "Padlet",
+                category: "collaboration",
+                icon: "🤝",
+                description: "Virtual hamkorlik doskasi. Fikrlar, rasmlar, video va hujjatlarni birgalikda ulashish.",
+                url: "https://padlet.com",
+                difficulty: "Oson",
+                difficultyLevel: 1,
+                pricing: {
+                    free: true,
+                    freePlan: "3 ta padlet",
+                    paid: "$8/oy",
+                    paidPlan: "Cheksiz padlet"
+                },
+                features: ["Real-time collaboration", "Multimedia", "Templates", "Privacy controls"],
+                tutorial: "https://youtube.com/watch?v=padlet-tutorial"
+            },
+            {
+                id: 4,
+                name: "Quizlet",
+                category: "platform",
+                icon: "📚",
+                description: "Flashcard va o'rganish to'plamlari yaratish. So'z boyligini oshirish va bilimni mustahkamlash.",
+                url: "https://quizlet.com",
+                difficulty: "Oson",
+                difficultyLevel: 1,
+                pricing: {
+                    free: true,
+                    freePlan: "Asosiy funksiyalar",
+                    paid: "$35/yil",
+                    paidPlan: "Offline mode, Custom images"
+                },
+                features: ["Flashcards", "Learn mode", "Test mode", "Match game"],
+                tutorial: "https://youtube.com/watch?v=quizlet-tutorial"
+            },
+            {
+                id: 5,
+                name: "Loom",
+                category: "video",
+                icon: "🎥",
+                description: "Ekranni va veb-kamerani yozish. Tezkor video darslar va tushuntirishlar yaratish.",
+                url: "https://loom.com",
+                difficulty: "Oson",
+                difficultyLevel: 1,
+                pricing: {
+                    free: true,
+                    freePlan: "25 video, 5 daq/video",
+                    paid: "$8/oy",
+                    paidPlan: "Cheksiz"
+                },
+                features: ["Screen recording", "Webcam", "Instant share", "Analytics"],
+                tutorial: "https://youtube.com/watch?v=loom-tutorial"
+            },
+            {
+                id: 6,
+                name: "Mentimeter",
+                category: "gamification",
+                icon: "📊",
+                description: "Interaktiv prezentatsiya va so'rovnoma. Real-time javoblar va ovoz berish.",
+                url: "https://mentimeter.com",
+                difficulty: "O'rtacha",
+                difficultyLevel: 2,
+                pricing: {
+                    free: true,
+                    freePlan: "2 ta savol/slayd",
+                    paid: "$11.99/oy",
+                    paidPlan: "Cheksiz"
+                },
+                features: ["Live polls", "Word clouds", "Q&A", "Quiz competition"],
+                tutorial: "https://youtube.com/watch?v=mentimeter-tutorial"
+            },
+            {
+                id: 7,
+                name: "Notion",
+                category: "collaboration",
+                icon: "📝",
+                description: "All-in-one workspace. Hujjatlar, ma'lumotlar bazasi, wiki va loyiha boshqaruv.",
+                url: "https://notion.so",
+                difficulty: "O'rtacha",
+                difficultyLevel: 2,
+                pricing: {
+                    free: true,
+                    freePlan: "Shaxsiy foydalanish",
+                    paid: "$8/oy/user",
+                    paidPlan: "Team workspace"
+                },
+                features: ["Databases", "Templates", "Collaboration", "API"],
+                tutorial: "https://youtube.com/watch?v=notion-tutorial"
+            },
+            {
+                id: 8,
+                name: "Genially",
+                category: "dizayn",
+                icon: "✨",
+                description: "Interaktiv prezentatsiya va infografika. Animatsiya va interaktiv elementlar bilan.",
+                url: "https://genial.ly",
+                difficulty: "O'rtacha",
+                difficultyLevel: 2,
+                pricing: {
+                    free: true,
+                    freePlan: "Asosiy funksiyalar",
+                    paid: "$7.49/oy",
+                    paidPlan: "Premium templates"
+                },
+                features: ["Interactive content", "Animations", "Templates", "Gamification"],
+                tutorial: "https://youtube.com/watch?v=genially-tutorial"
+            },
+            {
+                id: 9,
+                name: "Edpuzzle",
+                category: "video",
+                icon: "📹",
+                description: "Video darslarni interaktiv qilish. Savol va topshiriqlar qo'shish.",
+                url: "https://edpuzzle.com",
+                difficulty: "Oson",
+                difficultyLevel: 1,
+                pricing: {
+                    free: true,
+                    freePlan: "To'liq funksiyalar",
+                    paid: "Bepul (ta'lim uchun)",
+                    paidPlan: "School license"
+                },
+                features: ["Video editing", "Embedded questions", "Analytics", "YouTube integration"],
+                tutorial: "https://youtube.com/watch?v=edpuzzle-tutorial"
+            },
+            {
+                id: 10,
+                name: "Trello",
+                category: "collaboration",
+                icon: "📋",
+                description: "Loyiha boshqaruv platformasi. Kanban boards, vazifalar va jamoaviy ish.",
+                url: "https://trello.com",
+                difficulty: "Oson",
+                difficultyLevel: 1,
+                pricing: {
+                    free: true,
+                    freePlan: "10 ta board",
+                    paid: "$5/oy/user",
+                    paidPlan: "Cheksiz boards"
+                },
+                features: ["Kanban boards", "Cards", "Labels", "Checklists"],
+                tutorial: "https://youtube.com/watch?v=trello-tutorial"
+            },
+            {
+                id: 11,
+                name: "Google Classroom",
+                category: "platform",
+                icon: "🌐",
+                description: "LMS platforma. Dars materiallari, topshiriqlar va baholash tizimi.",
+                url: "https://classroom.google.com",
+                difficulty: "Oson",
+                difficultyLevel: 1,
+                pricing: {
+                    free: true,
+                    freePlan: "To'liq bepul",
+                    paid: "Bepul",
+                    paidPlan: "Google Workspace for Education"
+                },
+                features: ["Assignment distribution", "Grading", "Google integration", "Mobile app"],
+                tutorial: "https://youtube.com/watch?v=classroom-tutorial"
+            },
+            {
+                id: 12,
+                name: "Miro",
+                category: "collaboration",
+                icon: "🖼️",
+                description: "Online whiteboard. Brainstorming, mind mapping va dizayn thinking.",
+                url: "https://miro.com",
+                difficulty: "O'rtacha",
+                difficultyLevel: 2,
+                pricing: {
+                    free: true,
+                    freePlan: "3 ta board",
+                    paid: "$8/oy/user",
+                    paidPlan: "Cheksiz boards"
+                },
+                features: ["Infinite canvas", "Templates", "Video chat", "Integrations"],
+                tutorial: "https://youtube.com/watch?v=miro-tutorial"
+            }
+        ];
+
+        let currentCategory = 'all';
+        let currentSearch = '';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTools();
+            setupFilters();
+            setupSearch();
+        });
+
+        function loadTools() {
+            const grid = document.getElementById('tools-grid');
+            const filtered = filterTools();
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+                        <i class="fas fa-search" style="font-size: 64px; color: #e0e0e0; margin-bottom: 20px;"></i>
+                        <h3 style="color: #666;">Hech narsa topilmadi</h3>
+                        <p style="color: #999;">Boshqa kalit so'z yoki kategoriya tanlang</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(tool => `
+                <div class="tool-card" data-category="${tool.category}">
+                    <div class="tool-icon">${tool.icon}</div>
+                    <div class="tool-header">
+                        <div>
+                            <div class="tool-name">${tool.name}</div>
+                            <div class="difficulty-indicator">
+                                <span>Qiyinlik:</span>
+                                <div class="difficulty-dots">
+                                    ${[1,2,3].map(i => `<div class="dot ${i <= tool.difficultyLevel ? 'filled' : ''}"></div>`).join('')}
+                                </div>
+                                <span>${tool.difficulty}</span>
+                            </div>
+                        </div>
+                        <span class="tool-category">${getCategoryName(tool.category)}</span>
+                    </div>
+                    <p class="tool-description">${tool.description}</p>
+                    <div class="tool-pricing">
+                        <span class="pricing-badge ${tool.pricing.free ? 'free' : 'paid'}">
+                            ${tool.pricing.free ? '✓ Bepul versiya' : 'Pullik'}
+                        </span>
+                        <span style="font-size: 12px; color: #666;">${tool.pricing.paid}</span>
+                    </div>
+                    <div class="tool-features">
+                        <div class="features-title">Asosiy funksiyalar:</div>
+                        <div class="feature-tags">
+                            ${tool.features.slice(0, 4).map(f => `<span class="feature-tag">${f}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="tool-actions">
+                        <div class="btn-tool btn-visit" onclick="window.open('${tool.url}', '_blank')">
+                            <i class="fas fa-external-link-alt"></i> Ochish
+                        </div>
+                        <div class="btn-tool btn-tutorial" onclick="window.open('${tool.tutorial}', '_blank')">
+                            <i class="fas fa-play"></i> Tutorial
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterTools() {
+            return tools.filter(tool => {
+                const matchCategory = currentCategory === 'all' || tool.category === currentCategory;
+                const matchSearch = currentSearch === '' ||
+                    tool.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    tool.description.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    tool.features.some(f => f.toLowerCase().includes(currentSearch.toLowerCase()));
+
+                return matchCategory && matchSearch;
+            });
+        }
+
+        function setupFilters() {
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active from all
+                    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+
+                    // Add active to clicked
+                    tab.classList.add('active');
+
+                    // Update current category
+                    currentCategory = tab.dataset.category;
+
+                    // Reload tools
+                    loadTools();
+                });
+            });
+        }
+
+        function setupSearch() {
+            const searchInput = document.getElementById('search-input');
+            searchInput.addEventListener('input', debounce((e) => {
+                currentSearch = e.target.value;
+                loadTools();
+            }, 300));
+        }
+
+        function getCategoryName(category) {
+            const names = {
+                'dizayn': 'Dizayn',
+                'video': 'Video',
+                'gamification': 'Gamifikatsiya',
+                'collaboration': 'Hamkorlik',
+                'platform': 'Platforma'
+            };
+            return names[category] || category;
+        }
+    </script>
+</body>
+</html>
